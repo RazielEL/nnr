@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <title>Losowanie</title>
+    <style>
+        body {
+            background-color: white;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+            font-family: sans-serif;
+        }
+        button {
+            background-color: red;
+            color: white;
+            border: none;
+            padding: 20px 40px;
+            font-size: 20px;
+            font-weight: bold;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+        button:active {
+            background-color: darkred;
+        }
+        #result {
+            margin-top: 20px;
+            font-size: 24px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <button id="btn">LOSUJ</button>
+    <div id="result"></div>
+
+    <script>
+        let categories = [];
+
+        // Pobieramy dane z Twojego JSONa
+        fetch('./data.json')
+            .then(res => res.json())
+            .then(data => categories = data)
+            .catch(err => console.error("Błąd ładowania JSONa:", err));
+
+        const btn = document.getElementById('btn');
+        const res = document.getElementById('result');
+
+        btn.addEventListener('click', () => {
+            if (categories.length > 0) {
+                const random = categories[Math.floor(Math.random() * categories.length)];
+                res.innerText = random;
+            } else {
+                res.innerText = "Ładowanie danych...";
+            }
+        });
+    </script>
+
+</body>
+</html>
